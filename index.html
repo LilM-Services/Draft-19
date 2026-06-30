@@ -517,10 +517,6 @@
 </header>
 
 <style>
-  @media (max-width: 480px) {
-    .nav-logo-left          { height: 48px !important; }
-    .nav-logo-right-mobile  { height: 20px !important; }
-  }
   @media (max-width: 900px) {
     .nav-logo-left { height: 96px !important; }
     .nav-grid-row { display: flex !important; justify-content: space-between !important; align-items: center !important; height: auto !important; padding: 1rem 0; }
@@ -558,6 +554,10 @@
   }
   @media (min-width: 901px) {
     .show-mobile   { display: none !important; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo-left         { height: 24px !important; }
+    .nav-logo-right-mobile { height: 10px !important; }
   }
   /* Nav links collapse to hamburger below 1400px */
   @media (max-width: 1400px) {
