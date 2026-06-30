@@ -99,6 +99,45 @@
       transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
     }
     .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* LILM Advantage cards — pure fade reveal, staggered */
+    #problem .card.reveal {
+      opacity: 0;
+      transform: none;
+      transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1);
+    }
+    #problem .card.reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Audience cards — slide in from sides */
+    .audience-card-brands {
+      opacity: 0;
+      transform: translateX(-100vw);
+      transition: opacity 1s cubic-bezier(0.4,0,0.2,1), transform 1s cubic-bezier(0.4,0,0.2,1);
+    }
+    .audience-card-publishers {
+      opacity: 0;
+      transform: translateX(100vw);
+      transition: opacity 1s cubic-bezier(0.4,0,0.2,1), transform 1s cubic-bezier(0.4,0,0.2,1);
+    }
+    .audience-card-brands.slide-active,
+    .audience-card-publishers.slide-active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Contact card — slide in from left */
+    #contact-card {
+      opacity: 0;
+      transform: translateX(-100vw);
+      transition: opacity 1s cubic-bezier(0.4,0,0.2,1), transform 1s cubic-bezier(0.4,0,0.2,1);
+    }
+    #contact-card.slide-active {
+      opacity: 1;
+      transform: translateX(0);
+    }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
@@ -304,7 +343,7 @@
     }
     .stats-grid > div {
       background: #080e1a;
-      padding: 2.5rem 1.5rem;
+      padding: 3rem 1.5rem;
       text-align: center;
       border-right: 1px solid rgba(216,181,109,0.07);
     }
@@ -431,7 +470,7 @@
       <!-- Logo Left + mobile LogoRight -->
       <a href="#" aria-label="LILM Digital Services Limited" style="display: flex; align-items: center; gap: 0.5rem; justify-self: start;">
         <img src="brand_assets/LogoLeft.svg" alt="LILM Digital Services Limited" class="nav-logo-left" style="height: 77px; display: block;" />
-        <img src="brand_assets/LogoRight.svg" alt="" aria-hidden="true" class="show-mobile" style="height: 40px; display: none; opacity: 0.9;" />
+        <img src="brand_assets/LogoRight.svg" alt="" aria-hidden="true" class="show-mobile nav-logo-right-mobile" style="height: 40px; display: none; opacity: 0.9;" />
       </a>
 
       <!-- Nav Center — collapses to hamburger below 1401px -->
@@ -478,6 +517,10 @@
 </header>
 
 <style>
+  @media (max-width: 480px) {
+    .nav-logo-left          { height: 48px !important; }
+    .nav-logo-right-mobile  { height: 20px !important; }
+  }
   @media (max-width: 900px) {
     .nav-logo-left { height: 96px !important; }
     .nav-grid-row { display: flex !important; justify-content: space-between !important; align-items: center !important; height: auto !important; padding: 1rem 0; }
@@ -507,7 +550,7 @@
     }
     .hero-stats-row > [aria-hidden="true"] { display: none !important; }
     /* Results stats-grid — smaller cell padding on mobile */
-    .stats-grid > div { padding: 1.5rem 0.75rem !important; }
+    .stats-grid > div { padding: 1.8rem 0.75rem !important; }
     /* Who We Serve cards — reduce left padding by 50% */
     .audience-grid .card { padding-left: 1.25rem !important; }
     /* Contact form card — reduce side padding by 50% */
@@ -575,28 +618,28 @@
       <div class="anim-up-4 hero-stats-row" style="display:flex;flex-wrap:nowrap;gap:0;padding-top:2rem;border-top:1px solid rgba(216,181,109,0.12);justify-content:center;align-items:center;">
 
         <div style="padding:0 1.75rem 0;text-align:center;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text">15+</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text hero-counter" data-target="15" data-suffix="+">15+</div>
           <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(8,14,26,0.45);margin-top:0.35rem;">Active Brands</div>
         </div>
 
         <div aria-hidden="true" style="width:1px;height:44px;flex-shrink:0;background:linear-gradient(to bottom,transparent,rgba(216,181,109,0.5) 50%,transparent);"></div>
 
         <div style="padding:0 1.75rem 0;text-align:center;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text">12M+</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text hero-counter" data-target="12" data-suffix="M+">12M+</div>
           <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(8,14,26,0.45);margin-top:0.35rem;">Monthly Impressions</div>
         </div>
 
         <div aria-hidden="true" style="width:1px;height:44px;flex-shrink:0;background:linear-gradient(to bottom,transparent,rgba(216,181,109,0.5) 50%,transparent);"></div>
 
         <div style="padding:0 1.75rem 0;text-align:center;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text">13</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text hero-counter" data-target="13" data-suffix="">13</div>
           <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(8,14,26,0.45);margin-top:0.35rem;">Case Studies</div>
         </div>
 
         <div aria-hidden="true" style="width:1px;height:44px;flex-shrink:0;background:linear-gradient(to bottom,transparent,rgba(216,181,109,0.5) 50%,transparent);"></div>
 
         <div style="padding:0 1.75rem 0;text-align:center;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text">30d</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text hero-counter" data-target="30" data-suffix="d">30d</div>
           <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(8,14,26,0.45);margin-top:0.35rem;">Avg. Time to Launch</div>
         </div>
 
@@ -611,33 +654,34 @@
      PROBLEM SECTION
 ══════════════════════════════════════════ -->
 <section id="problem" class="section section-dark" style="position:relative;overflow:hidden;">
-  <div style="max-width:1280px;margin:0 auto;padding:0 2rem;">
+  <div style="max-width:1536px;margin:0 auto;padding:0 2rem;">
 
     <!-- Header -->
     <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
-      <p class="eyebrow" style="margin-bottom:1rem;">The Challenge</p>
+      <p class="eyebrow" style="margin-bottom:1rem;">The LILM Advantage</p>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.125rem,4.5vw,3.375rem);font-weight:400;letter-spacing:-0.03em;color:#0d1629;line-height:1.12;margin:0 0 1.125rem;">
-        The Mobile Distribution Gap
+        Closing the Mobile Revenue Gap
       </h2>
       <p style="font-size:1rem;line-height:1.72;color:rgba(8,14,26,0.6);max-width:520px;margin:0 auto;">
-        Most businesses leave mobile revenue on the table. Not from lack of demand, but because the infrastructure to capture it simply isn't there.
+        We built the infrastructure that turns mobile's untapped potential into measurable, scalable revenue, for brands and operators alike.
       </p>
     </div>
 
-    <!-- Pain point cards 3×2 -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-bottom:3.5rem;">
+    <!-- Solution cards 3×2 -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:1.25rem;margin-bottom:3.5rem;">
 
-      <div class="card reveal">
+      <div class="card reveal" style="transition-delay:1.5s;">
         <div class="icon-ring">
           <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
             <path d="M9.5 2v15M2 9.5h15M4.5 4.5l10 10M14.5 4.5l-10 10" stroke="#d8b56d" stroke-width="1.25" stroke-linecap="round"/>
           </svg>
         </div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Fragmented Distribution</h3>
-        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0;">Managing content delivery across multiple disconnected channels and telecom networks is inefficient and difficult to scale.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Unified Multi-Channel Delivery</h3>
+        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0 0 0.75rem;">LILM connects your brand to multiple telecom networks through a single integration: one platform, every channel, zero management overhead.</p>
+        <p style="font-size:0.75rem;line-height:1.6;color:rgba(8,14,26,0.35);margin:0;border-top:1px solid rgba(8,14,26,0.07);padding-top:0.65rem;"><span style="color:#d8b56d;">Previously:</span> managing disconnected channels and networks independently was inefficient and impossible to scale.</p>
       </div>
 
-      <div class="card reveal reveal-delay-1">
+      <div class="card reveal" style="transition-delay:0.2s;">
         <div class="icon-ring">
           <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
             <rect x="2" y="10" width="3" height="7" rx="1" stroke="#d8b56d" stroke-width="1.25"/>
@@ -645,49 +689,54 @@
             <rect x="14" y="2" width="3" height="15" rx="1" stroke="#d8b56d" stroke-width="1.25"/>
           </svg>
         </div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Low Engagement Inventory</h3>
-        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0;">Traditional mobile formats often fail to capture attention and generate meaningful user engagement at scale.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">High-Impact Engagement Formats</h3>
+        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0 0 0.75rem;">Our USSD, SMS, and RBT formats reach users at moments of genuine intent, delivering engagement rates that display and social inventory simply cannot match.</p>
+        <p style="font-size:0.75rem;line-height:1.6;color:rgba(8,14,26,0.35);margin:0;border-top:1px solid rgba(8,14,26,0.07);padding-top:0.65rem;"><span style="color:#d8b56d;">Previously:</span> traditional mobile formats failed to capture attention or generate meaningful engagement at scale.</p>
       </div>
 
-      <div class="card reveal reveal-delay-2">
+      <div class="card reveal" style="transition-delay:2.0s;">
         <div class="icon-ring">
           <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
             <circle cx="9.5" cy="9.5" r="7" stroke="#d8b56d" stroke-width="1.25"/>
             <path d="M6.5 9.5h6M9.5 6.5v6" stroke="#d8b56d" stroke-width="1.25" stroke-linecap="round"/>
           </svg>
         </div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Poor Targeting</h3>
-        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0;">Limited audience segmentation and optimization reduce campaign effectiveness and waste ad spend.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Carrier-Grade Audience Targeting</h3>
+        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0 0 0.75rem;">Network-level data lets us segment audiences by carrier, geography, and behaviour, putting your message in front of exactly the right subscribers and eliminating wasted spend.</p>
+        <p style="font-size:0.75rem;line-height:1.6;color:rgba(8,14,26,0.35);margin:0;border-top:1px solid rgba(8,14,26,0.07);padding-top:0.65rem;"><span style="color:#d8b56d;">Previously:</span> limited segmentation reduced campaign effectiveness and inflated cost-per-acquisition.</p>
       </div>
 
-      <div class="card reveal">
+      <div class="card reveal" style="transition-delay:0.5s;">
         <div class="icon-ring">
           <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
             <path d="M3 9.5h13M16 9.5L12 5.5M16 9.5L12 13.5" stroke="#d8b56d" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Slow Campaign Execution</h3>
-        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0;">Complex deployment processes delay launches and reduce speed-to-market, costing competitive advantage.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Campaigns Live in Hours</h3>
+        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0 0 0.75rem;">Our self-serve dashboard lets teams design, approve, and launch campaigns the same day. Real-time monitoring means you can optimise while it runs, not after it ends.</p>
+        <p style="font-size:0.75rem;line-height:1.6;color:rgba(8,14,26,0.35);margin:0;border-top:1px solid rgba(8,14,26,0.07);padding-top:0.65rem;"><span style="color:#d8b56d;">Previously:</span> complex deployment processes delayed launches by days or weeks, eroding competitive advantage.</p>
       </div>
 
-      <div class="card reveal reveal-delay-1">
+      <div class="card reveal" style="transition-delay:1.2s;">
         <div class="icon-ring">
           <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
             <path d="M9.5 2v15M6 5l3.5-3.5L13 5M6 14l3.5 3.5L13 14" stroke="#d8b56d" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Monetization Leakage</h3>
-        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0;">Revenue is lost through inefficient billing, delayed unsubscribe tracking, and operational gaps.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Airtight Revenue Capture</h3>
+        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0 0 0.75rem;">Carrier-grade billing with real-time subscription and unsubscribe tracking ensures every transaction is captured accurately, closing the gaps that silently drain mobile revenue.</p>
+        <p style="font-size:0.75rem;line-height:1.6;color:rgba(8,14,26,0.35);margin:0;border-top:1px solid rgba(8,14,26,0.07);padding-top:0.65rem;"><span style="color:#d8b56d;">Previously:</span> billing inefficiencies and delayed tracking created invisible revenue leakage across campaigns.</p>
       </div>
 
-      <div class="card reveal reveal-delay-2">
+      <div class="card reveal" style="transition-delay:0.8s;">
         <div class="icon-ring">
           <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
             <path d="M9.5 4l1.5 4.5H16l-4 2.5 1.5 4.5-4-3-4 3 1.5-4.5-4-2.5h5z" stroke="#d8b56d" stroke-width="1.25" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Scaling Challenges</h3>
-        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0;">Growing premium traffic while maintaining quality and compliance becomes harder without the right infrastructure.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.375rem;font-weight:600;color:#0d1629;margin:0 0 0.6rem;letter-spacing:-0.01em;">Infrastructure Built to Scale</h3>
+        <p style="font-size:0.875rem;line-height:1.72;color:rgba(8,14,26,0.6);margin:0 0 0.75rem;">Our carrier-grade backbone handles high-volume traffic reliably and compliantly. As your ambitions grow, the platform grows with you without sacrificing quality or control.</p>
+        <p style="font-size:0.75rem;line-height:1.6;color:rgba(8,14,26,0.35);margin:0;border-top:1px solid rgba(8,14,26,0.07);padding-top:0.65rem;"><span style="color:#d8b56d;">Previously:</span> growing premium traffic while maintaining quality and compliance required costly custom infrastructure.</p>
       </div>
 
     </div>
@@ -698,7 +747,7 @@
         <path d="M0 22V12.4C0 5.36 4.48 1.12 13.44 0l1.12 2.24C9.6 3.2 7.04 5.6 6.4 9.6H13.44V22H0zm18.56 0V12.4C18.56 5.36 23.04 1.12 32 0l1.12 2.24C28.16 3.2 25.6 5.6 24.96 9.6H32V22H18.56z" fill="#d8b56d"/>
       </svg>
       <blockquote style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;font-weight:300;color:#000000;line-height:1.55;margin:0 0 0.75rem;">
-        Most content distribution campaigns fail because the connection between the brand and the customer experience is broken.
+        The brands winning on mobile aren't the ones with the biggest budgets. They're the ones with the right infrastructure underneath them.
       </blockquote>
       <cite style="font-size:0.6875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(8,14,26,0.4);font-style:normal;">COO</cite>
       <svg width="32" height="22" viewBox="0 0 32 22" fill="none" aria-hidden="true" style="position:absolute;bottom:1.5rem;right:2rem;opacity:0.4;transform:rotate(180deg);">
@@ -822,19 +871,19 @@
     <!-- Main stats -->
     <div class="stats-grid reveal" style="margin-bottom:1.25rem;">
       <div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1;" class="gold-text">36M</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1.2;" class="gold-text proof-counter" data-target="36" data-prefix="" data-suffix="M">36M</div>
         <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(242,238,234,0.78);margin-top:0.625rem;line-height:1.5;">Annual<br/>Impressions</div>
       </div>
       <div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1;" class="gold-text">73M+</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1.2;" class="gold-text proof-counter" data-target="73" data-prefix="" data-suffix="M+">73M+</div>
         <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(242,238,234,0.78);margin-top:0.625rem;line-height:1.5;">Annual Active<br/>Users</div>
       </div>
       <div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1;" class="gold-text">$720K+</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1.2;" class="gold-text proof-counter" data-target="720" data-prefix="$" data-suffix="K+">$720K+</div>
         <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(242,238,234,0.78);margin-top:0.625rem;line-height:1.5;">Annual Revenue<br/>Per Product</div>
       </div>
       <div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1;" class="gold-text">13</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.875rem);font-weight:300;line-height:1.2;" class="gold-text proof-counter" data-target="13" data-prefix="" data-suffix="">13</div>
         <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(8,14,26,0.45);margin-top:0.625rem;line-height:1.5;">Published<br/>Case Studies</div>
       </div>
     </div>
@@ -860,7 +909,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;" class="audience-grid">
 
       <!-- Brands -->
-      <div class="card reveal" style="padding:2.5rem;background:#002b46;">
+      <div class="card audience-card-brands" style="padding:2.5rem;background:#002b46;">
         <p class="eyebrow" style="margin:0 0 1.125rem;color:rgba(216,181,109,0.55);">For Brands</p>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:#0d1629;margin:0 0 1.625rem;letter-spacing:-0.02em;line-height:1.18;">Reach Your Audience Where They Are</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.875rem;">
@@ -892,7 +941,7 @@
       </div>
 
       <!-- Publishers -->
-      <div class="card card-elevated reveal reveal-delay-1" style="padding:2.5rem;">
+      <div class="card card-elevated audience-card-publishers" style="padding:2.5rem;">
         <p class="eyebrow" style="margin:0 0 1.125rem;color:rgba(216,181,109,0.55);">For Publishers</p>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:#0d1629;margin:0 0 1.625rem;letter-spacing:-0.02em;line-height:1.18;">Unlock New Revenue Streams</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.875rem;">
@@ -949,7 +998,7 @@
 
       <div class="acc-item">
         <button class="acc-trigger" aria-expanded="false" aria-controls="acc-1">
-          <span style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;color:#0d1629;">How quickly can products launch?</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;color:#0d1629;">How quickly can products be launched?</span>
           <svg class="acc-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
@@ -1047,7 +1096,7 @@
       </div>
 
       <!-- Contact form -->
-      <div id="contact-card" class="card card-elevated reveal" style="text-align:left;padding:2.75rem;border-radius:20px;max-width:600px;margin:0 auto;background:#002b46;">
+      <div id="contact-card" class="card card-elevated" style="text-align:left;padding:2.75rem;border-radius:20px;max-width:600px;margin:0 auto;background:#002b46;">
         <p style="font-size:0.6875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(242,238,234,0.72);margin:0 0 0.5rem;">Schedule a Platform Demo</p>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.625rem;font-weight:500;color:#0d1629;margin:0 0 1.75rem;">Send Us a Message</h3>
         <form id="contact-form" onsubmit="handleFormSubmit(event);" style="display:flex;flex-direction:column;gap:1.125rem;">
@@ -1302,13 +1351,13 @@
   <div style="max-width:1280px;margin:0 auto;padding:3.5rem 2rem 2rem;position:relative;z-index:1;">
 
     <!-- Main grid: brand (1/3) + links (2/3) -->
-    <div class="footer-main-grid" style="display:grid;grid-template-columns:1fr;gap:2.5rem;margin-bottom:2.5rem;">
+    <div class="footer-main-grid" style="display:grid;grid-template-columns:1fr;gap:3.25rem;margin-bottom:2.5rem;">
 
       <!-- Brand column -->
-      <div class="footer-anim" style="--fd:0.05s">
-        <div style="display:flex;align-items:center;justify-content:flex-start;gap:0.75rem;margin-bottom:1.25rem;margin-left:-19px;">
+      <div class="footer-anim footer-brand-col" style="--fd:0.05s">
+        <div style="display:flex;align-items:center;justify-content:flex-start;gap:0.75rem;margin-bottom:1.25rem;margin-left:4px;">
           <img src="brand_assets/LogoLeft.svg" alt="LILM Digital Services Limited" style="height:80px;display:block;flex-shrink:0;" />
-          <img src="brand_assets/LogoRight.svg" alt="" aria-hidden="true" style="height:49px;display:block;opacity:0.85;flex-shrink:0;" />
+          <img src="brand_assets/LogoRight.svg" alt="" aria-hidden="true" class="footer-logo-right" style="height:49px;display:block;opacity:0.85;flex-shrink:0;margin-left:10px;" />
         </div>
         <p style="font-size:0.8125rem;line-height:1.75;color:rgba(242,238,234,0.55);max-width:280px;margin:0;">
           © 2026 LILM Digital Services Limited.<br>All rights reserved.
@@ -1316,7 +1365,7 @@
       </div>
 
       <!-- Link columns: 1-col mobile, 2-col tablet, 4-col desktop -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;" class="footer-links-grid">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;" class="footer-links-grid">
 
         <!-- Services -->
         <div class="footer-anim" style="--fd:0.1s">
@@ -1335,8 +1384,25 @@
           <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.55rem;">
             <li><a href="#faq"     class="footer-link">FAQ</a></li>
             <li><a href="#contact" class="footer-link">Contact</a></li>
-            <li><a href="tel:+254720836847"                    class="footer-link">+254 720 836 847</a></li>
-            <li><a href="mailto:info@lilmdigitalservices.com"  class="footer-link">info@lilmdigitalservices.com</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-anim" style="--fd:0.2s">
+          <p class="eyebrow" style="margin:0 0 1rem;font-size:0.6875rem;letter-spacing:0.1em;">Get in Touch</p>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.75rem;">
+            <li>
+              <a href="tel:+254720836847" class="footer-link footer-social-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                +254 720 836 847
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@lilmdigitalservices.com" class="footer-link footer-social-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                info@lilmdigitalservices.com
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -1388,14 +1454,18 @@
 
 <style>
   @media (max-width: 767px) {
-    footer .footer-links-grid { grid-template-columns: 1fr 1fr !important; gap: 1.5rem 1rem !important; }
+    footer .footer-links-grid { grid-template-columns: 1fr 1fr !important; gap: 2rem 1.3rem !important; }
   }
   @media (min-width: 768px) {
-    footer .footer-links-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    footer .footer-links-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 2rem 2.6rem !important; }
   }
   @media (min-width: 1024px) {
-    footer .footer-links-grid { grid-template-columns: repeat(4, 1fr) !important; }
-    footer .footer-main-grid { grid-template-columns: 1fr 2fr !important; }
+    footer .footer-links-grid { grid-template-columns: repeat(5, 1fr) !important; gap: 2.6rem !important; }
+    footer .footer-main-grid { grid-template-columns: 1fr 2.5fr !important; gap: 3.25rem !important; }
+    footer .footer-link { white-space: nowrap; }
+    footer a[href^="mailto"] { white-space: normal; }
+    footer .footer-brand-col  { margin-left: -175px !important; }
+    footer .footer-logo-right { margin-left: 0px !important; }
   }
   .footer-link { overflow-wrap: break-word; word-break: break-word; }
   .footer-social-link { display: inline-flex !important; align-items: center; gap: 0.375rem; }
@@ -1838,6 +1908,116 @@
     });
   });
   io.observe(canvas);
+})();
+</script>
+
+<script>
+(function(){
+  function easeOutQuart(t){ return 1 - Math.pow(1 - t, 4); }
+
+  function animateCounter(el){
+    var target   = parseInt(el.dataset.target, 10);
+    var suffix   = el.dataset.suffix || '';
+    var duration = 2700;
+    var start    = null;
+
+    function step(ts){
+      if(!start) start = ts;
+      var elapsed  = ts - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased    = easeOutQuart(progress);
+      el.textContent = Math.round(eased * target) + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  var counters = document.querySelectorAll('.hero-counter');
+  var triggered = false;
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !triggered){
+        triggered = true;
+        counters.forEach(function(el){ animateCounter(el); });
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  if(counters.length) observer.observe(counters[0].closest('.hero-stats-row') || counters[0]);
+})();
+</script>
+
+<script>
+(function(){
+  function easeOutQuart(t){ return 1 - Math.pow(1 - t, 4); }
+
+  function animateProofCounter(el){
+    var target   = parseInt(el.dataset.target, 10);
+    var prefix   = el.dataset.prefix || '';
+    var suffix   = el.dataset.suffix || '';
+    var duration = 2700;
+    var start    = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      el.textContent = prefix + Math.round(easeOutQuart(progress) * target) + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  var proofCounters = document.querySelectorAll('.proof-counter');
+  var triggered = false;
+  var grid = document.querySelector('#proof .stats-grid');
+  if(!grid || !proofCounters.length) return;
+
+  new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !triggered){
+        triggered = true;
+        proofCounters.forEach(animateProofCounter);
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.3 }).observe(grid);
+})();
+</script>
+
+<script>
+(function(){
+  var brands     = document.querySelector('.audience-card-brands');
+  var publishers = document.querySelector('.audience-card-publishers');
+  var section    = document.getElementById('audience');
+  if(!brands || !publishers || !section) return;
+
+  new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        brands.classList.add('slide-active');
+        setTimeout(function(){ publishers.classList.add('slide-active'); }, 150);
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.2 }).observe(section);
+})();
+
+(function(){
+  var card    = document.getElementById('contact-card');
+  var section = document.getElementById('contact');
+  if(!card || !section) return;
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        card.classList.add('slide-active');
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.15 });
+  observer.observe(section);
 })();
 </script>
 
