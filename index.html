@@ -41,7 +41,7 @@
   </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 140%; }
+    html { scroll-behavior: smooth; font-size: 140%; overflow-x: hidden; }
     body {
       margin: 0;
       background-color: #F2F0EF;
@@ -50,6 +50,7 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    .nav-logo-left { height: 77px; }
 
     /* ── Gold Gradient Text ── */
     .gold-text {
@@ -470,7 +471,7 @@
 
       <!-- Logo Left + mobile LogoRight -->
       <a href="#" aria-label="LILM Digital Services Limited" style="display: flex; align-items: center; gap: 0.5rem; justify-self: start;">
-        <img src="brand_assets/LogoLeft.svg" alt="LILM Digital Services Limited" class="nav-logo-left" style="height: 77px; display: block;" />
+        <img src="brand_assets/LogoLeft.svg" alt="LILM Digital Services Limited" class="nav-logo-left" style="display: block;" />
         <img src="brand_assets/LogoRight.svg" alt="" aria-hidden="true" class="show-mobile nav-logo-right-mobile" style="height: 40px; display: none; opacity: 0.9;" />
       </a>
 
@@ -896,7 +897,7 @@
 <!-- ══════════════════════════════════════════
      WHO WE SERVE
 ══════════════════════════════════════════ -->
-<section id="audience" class="section section-base">
+<section id="audience" class="section section-base" style="overflow:hidden;">
   <div style="max-width:1280px;margin:0 auto;padding:0 2rem;">
 
     <!-- Header -->
